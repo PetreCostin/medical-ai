@@ -1,0 +1,11 @@
+{
+  "base_url": "https://api.example.com",
+  "endpoints": {
+    "patients": "/v1/patients",
+    "diagnoses": "/v1/diagnoses",
+    "appointments": "/v1/appointments",
+    "health_records": "/v1/health-records"
+  },
+  "timeout": 30,
+  "max_retries": 3
+}
