@@ -9,13 +9,14 @@ import json
 import os
 import pytest
 import responses
+import requests
 from pathlib import Path
 from unittest.mock import patch, mock_open
 
 import sys
-sys.path.insert(0, str(Path(__file__).parent.parent / 'src'))
+sys.path.insert(0, str(Path(__file__).parent.parent))
 
-from api_client import APIClient, APIError
+from src.api_client import APIClient, APIError
 
 
 @pytest.fixture
@@ -156,12 +157,10 @@ class TestAPIClientGETRequests:
     @responses.activate
     def test_get_timeout(self, api_client):
         """Test GET request timeout."""
-        import requests as req_module
-        
         responses.add(
             responses.GET,
             "https://api.example.com/v1/patients",
-            body=req_module.exceptions.Timeout("Request timed out")
+            body=requests.exceptions.Timeout("Request timed out")
         )
         
         with pytest.raises(APIError) as exc_info:
@@ -238,12 +237,10 @@ class TestAPIClientPOSTRequests:
     @responses.activate
     def test_post_connection_error(self, api_client):
         """Test POST request with connection error."""
-        import requests as req_module
-        
         responses.add(
             responses.POST,
             "https://api.example.com/v1/patients",
-            body=req_module.exceptions.ConnectionError("Connection failed")
+            body=requests.exceptions.ConnectionError("Connection failed")
         )
         
         with pytest.raises(APIError) as exc_info:

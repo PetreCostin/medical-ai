@@ -15,8 +15,7 @@ import requests
 from dotenv import load_dotenv
 
 
-# Set up logging
-logging.basicConfig(level=logging.INFO)
+# Set up logger without configuring basicConfig to avoid conflicts
 logger = logging.getLogger(__name__)
 
 # Load environment variables
